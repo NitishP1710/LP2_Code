@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Chatbot</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        #chat {
+            width: 400px;
+            height: 400px;
+            border: 1px solid #ccc;
+            overflow-y: scroll;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Hotel Chatbot</h2>
+
+<div id="chat"></div>
+
+<input type="text" id="msg" placeholder="Type your message..." />
+<button onclick="send()">Send</button>
+
+<script>
+
+const intents = {
+    greeting: {
+        keywords: ["hello", "hi", "hey"],
+        response: "Welcome to Hotel Paradise. How can I help you?"
+    },
+
+    room_availability: {
+        keywords: ["room available", "availability", "need a room"],
+        response: "Yes, rooms are available today."
+    },
+
+    room_types: {
+        keywords: ["room types", "room price", "room cost"],
+        response:
+            "Room Types:\n" +
+            "Single Room ₹2000/night\n" +
+            "Double Room ₹3500/night\n" +
+            "Deluxe Room ₹5000/night"
+    },
+
+    menu: {
+        keywords: ["menu", "food menu"],
+        response:
+            "Menu Categories:\n" +
+            "Starters\nMain Course\nDesserts\nBeverages"
+    },
+
+    facilities: {
+        keywords: ["facilities", "services"],
+        response:
+            "Facilities include Wi-Fi, Swimming Pool, Gym, Parking."
+    }
+};
+
+function detectIntent(message) {
+
+    message = message.toLowerCase();
+
+    for (let intent in intents) {
+
+        let data = intents[intent];
+
+        for (let keyword of data.keywords) {
+
+            if (message.includes(keyword)) {
+                return data.response;
+            }
+        }
+    }
+
+    return "Sorry, I didn't understand.";
+}
+
+function send() {
+
+    let msg = document.getElementById("msg").value;
+
+    document.getElementById("chat").innerHTML +=
+        "<b>You:</b> " + msg + "<br>";
+
+    let reply = detectIntent(msg);
+
+    document.getElementById("chat").innerHTML +=
+        "<b>Bot:</b> " + reply + "<br><br>";
+
+    document.getElementById("msg").value = "";
+}
+
+</script>
+
+</body>
+</html>
