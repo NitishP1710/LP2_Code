@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Hospital Expert System</title>
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>AI Hospital Expert System</h1>
+
+<h3>Select your symptoms</h3>
+
+<div class="symptoms">
+
+<label><input type="checkbox" value="fever"> Fever</label>
+<label><input type="checkbox" value="cough"> Cough</label>
+<label><input type="checkbox" value="headache"> Headache</label>
+<label><input type="checkbox" value="sore_throat"> Sore Throat</label>
+<label><input type="checkbox" value="body_pain"> Body Pain</label>
+<label><input type="checkbox" value="chills"> Chills</label>
+<label><input type="checkbox" value="sweating"> Sweating</label>
+<label><input type="checkbox" value="breathing_problem"> Breathing Problem</label>
+<label><input type="checkbox" value="fatigue"> Fatigue</label>
+<label><input type="checkbox" value="frequent_urination"> Frequent Urination</label>
+<label><input type="checkbox" value="high_sugar"> High Sugar</label>
+
+</div>
+
+<button onclick="diagnose()">Diagnose</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function diagnose(){
+
+let symptoms=[]
+
+document.querySelectorAll("input:checked").forEach(cb=>{
+symptoms.push(cb.value)
+})
+
+fetch("http://127.0.0.1:5000/diagnose",{
+
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({symptoms:symptoms})
+
+})
+
+.then(res=>res.json())
+.then(data=>{
+
+let html=""
+
+html+="<h2>Disease: "+data.disease+"</h2>"
+html+="<h3>Confidence: "+data.confidence+"%</h3>"
+html+="<h3>Severity: "+data.severity+"</h3>"
+
+html+="<h3>Precautions</h3><ul>"
+
+data.precautions.forEach(p=>{
+html+="<li>"+p+"</li>"
+})
+
+html+="</ul>"
+
+html+="<h3>Doctor Advice</h3>"
+html+="<p>"+data.doctor+"</p>"
+
+document.getElementById("result").innerHTML=html
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
