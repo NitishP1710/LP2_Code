@@ -1,0 +1,70 @@
+<apex:page controller="ProductInventoryController">
+
+    <apex:form>
+
+        <apex:pageBlock title="Product Inventory System">
+
+            <apex:pageMessages />
+
+            <!-- Product Form -->
+            <apex:pageBlockSection columns="2">
+
+                <apex:inputField value="{!product.Name}" />
+
+                <apex:inputField value="{!product.Serial_No__c}" />
+
+                <apex:inputField value="{!product.Manufacture_Date__c}" />
+
+                <apex:inputField value="{!product.Expiry_Date__c}" />
+
+            </apex:pageBlockSection>
+
+            <apex:commandButton
+                value="Add Product"
+                action="{!saveProduct}"
+                rerender="productTable,msg"
+            />
+
+        </apex:pageBlock>
+
+        <br/>
+
+        <!-- Product Table -->
+        <apex:pageBlock title="Product Records">
+
+            <apex:pageBlockTable
+                value="{!productList}"
+                var="p"
+                id="productTable">
+
+                <apex:column value="{!p.Name}" headerValue="Product Name"/>
+
+                <apex:column value="{!p.Serial_No__c}" headerValue="Serial No"/>
+
+                <apex:column value="{!p.Manufacture_Date__c}"
+                             headerValue="Manufacture Date"/>
+
+                <apex:column value="{!p.Expiry_Date__c}"
+                             headerValue="Expiry Date"/>
+
+                <apex:column headerValue="Delete">
+
+                    <apex:commandLink
+                        value="Delete"
+                        action="{!deleteProduct}">
+
+                        <apex:param
+                            name="pid"
+                            value="{!p.Id}" />
+
+                    </apex:commandLink>
+
+                </apex:column>
+
+            </apex:pageBlockTable>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>

@@ -1,0 +1,209 @@
+===================================================
+STUDENT OBJECT : Student__c
+===================================================
+
+---------------------------------------------------
+FIELDS
+---------------------------------------------------
+
+1. Student Name
+API Name  : Name
+Data Type : Text
+
+2. Roll Number
+API Name  : Roll_Number__c
+Data Type : Number
+
+3. Marks
+API Name  : Marks__c
+Data Type : Number
+
+4. Email
+API Name  : Email__c
+Data Type : Email
+
+
+---------------------------------------------------
+VALIDATION RULE 1
+---------------------------------------------------
+
+Rule Name:
+Marks_Validation
+
+Formula:
+
+OR(
+    Marks__c < 0,
+    Marks__c > 100
+)
+
+Error Message:
+Marks should be between 0 and 100.
+
+
+---------------------------------------------------
+VALIDATION RULE 2
+---------------------------------------------------
+
+Rule Name:
+Roll_Number_Validation
+
+Formula:
+
+Roll_Number__c <= 0
+
+Error Message:
+Roll Number must be greater than 0.
+
+
+---------------------------------------------------
+VALIDATION RULE 3
+---------------------------------------------------
+
+Rule Name:
+Email_Validation
+
+Formula:
+
+NOT(CONTAINS(Email__c, "@"))
+
+Error Message:
+Email must contain @ symbol.
+
+
+---------------------------------------------------
+VALIDATION RULE 4
+---------------------------------------------------
+
+Rule Name:
+Student_Name_Validation
+
+Formula:
+
+ISBLANK(Name)
+
+Error Message:
+Student Name cannot be blank.
+
+
+
+===================================================
+FACULTY OBJECT : Faculty__c
+===================================================
+
+---------------------------------------------------
+FIELDS
+---------------------------------------------------
+
+1. Faculty Name
+API Name  : Name
+Data Type : Text
+
+2. Faculty ID
+API Name  : Faculty_ID__c
+Data Type : Number
+Property  : UNIQUE
+
+3. Salary
+API Name  : Salary__c
+Data Type : Currency
+
+4. Department
+API Name  : Department__c
+Data Type : Picklist
+
+Picklist Values:
+- Computer
+- Mechanical
+- Civil
+- IT
+- Electronics
+
+5. Joining Date
+API Name  : Joining_Date__c
+Data Type : Date
+
+
+---------------------------------------------------
+VALIDATION RULE 1
+---------------------------------------------------
+
+Rule Name:
+Faculty_Name_Validation
+
+Formula:
+
+LEN(Name) < 3
+
+Error Message:
+Faculty Name must contain at least 3 characters.
+
+
+---------------------------------------------------
+VALIDATION RULE 2
+---------------------------------------------------
+
+Rule Name:
+Faculty_ID_Validation
+
+Formula:
+
+Faculty_ID__c <= 0
+
+Error Message:
+Faculty ID must be greater than 0.
+
+
+---------------------------------------------------
+VALIDATION RULE 3
+---------------------------------------------------
+
+Faculty_ID__c field should be marked as UNIQUE.
+
+
+---------------------------------------------------
+VALIDATION RULE 4
+---------------------------------------------------
+
+Rule Name:
+Salary_Validation
+
+Formula:
+
+OR(
+    Salary__c < 10000,
+    Salary__c > 500000
+)
+
+Error Message:
+Salary must be between 10,000 and 500,000.
+
+
+---------------------------------------------------
+VALIDATION RULE 5
+---------------------------------------------------
+
+Rule Name:
+Department_Validation
+
+Formula:
+
+ISBLANK(TEXT(Department__c))
+
+Error Message:
+Please select a department.
+
+
+---------------------------------------------------
+VALIDATION RULE 6
+---------------------------------------------------
+
+Rule Name:
+Joining_Date_Validation
+
+Formula:
+
+Joining_Date__c > TODAY()
+
+Error Message:
+Joining Date cannot be a future date.

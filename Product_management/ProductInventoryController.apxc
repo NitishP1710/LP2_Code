@@ -1,0 +1,72 @@
+public class ProductInventoryController {
+
+    public Product_Inventory__c product {get; set;}
+    public List<Product_Inventory__c> productList {get; set;}
+
+    // Constructor
+    public ProductInventoryController() {
+
+        product = new Product_Inventory__c();
+
+        loadProducts();
+    }
+
+    // Load all products
+    public void loadProducts() {
+
+        productList = [
+            SELECT Id,
+                   Name,
+                   Serial_No__c,
+                   Manufacture_Date__c,
+                   Expiry_Date__c
+            FROM Product_Inventory__c
+            ORDER BY CreatedDate DESC
+        ];
+    }
+
+    // CREATE
+    public PageReference saveProduct() {
+
+        insert product;
+
+        product = new Product_Inventory__c();
+
+        loadProducts();
+
+        ApexPages.addMessage(
+            new ApexPages.Message(
+                ApexPages.Severity.CONFIRM,
+                'Product Added Successfully'
+            )
+        );
+
+        return null;
+    }
+
+    // DELETE
+    public PageReference deleteProduct() {
+
+        Id productId =
+            ApexPages.currentPage().getParameters().get('pid');
+
+        Product_Inventory__c p = [
+            SELECT Id
+            FROM Product_Inventory__c
+            WHERE Id = :productId
+        ];
+
+        delete p;
+
+        loadProducts();
+
+        ApexPages.addMessage(
+            new ApexPages.Message(
+                ApexPages.Severity.CONFIRM,
+                'Product Deleted Successfully'
+            )
+        );
+
+        return null;
+    }
+}

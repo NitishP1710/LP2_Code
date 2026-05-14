@@ -1,0 +1,140 @@
+public class EmployeeManagementSystem {
+
+    // Insert Employee
+    public static void insertEmployee(
+        Integer empId,
+        String empName,
+        String email,
+        Date birthDate,
+        String department
+    ) {
+
+        Employee__c emp = new Employee__c();
+
+        emp.Emp_ID__c = empId;
+        emp.Name = empName;                 // Emp_Name field API name is Name
+        emp.Email__c = email;
+        emp.Birth_Date__c = birthDate;
+        emp.Department__c = department;
+
+        insert emp;
+
+        System.debug('Employee Inserted Successfully');
+    }
+
+
+    // Update Employee
+    public static void updateEmployee(
+        Integer empId,
+        String newDepartment,
+        String newEmail
+    ) {
+
+        Employee__c emp = [
+            SELECT Id,
+                   Department__c,
+                   Email__c
+            FROM Employee__c
+            WHERE Emp_ID__c = :empId
+            LIMIT 1
+        ];
+
+        emp.Department__c = newDepartment;
+        emp.Email__c = newEmail;
+
+        update emp;
+
+        System.debug('Employee Updated Successfully');
+    }
+
+
+    // Delete Employee
+    public static void deleteEmployee(Integer empId) {
+
+        Employee__c emp = [
+            SELECT Id
+            FROM Employee__c
+            WHERE Emp_ID__c = :empId
+            LIMIT 1
+        ];
+
+        delete emp;
+
+        System.debug('Employee Deleted Successfully');
+    }
+
+
+    // View Single Employee
+    public static void viewEmployee(Integer empId) {
+
+        Employee__c emp = [
+            SELECT Emp_ID__c,
+                   Name,
+                   Email__c,
+                   Birth_Date__c,
+                   Department__c
+            FROM Employee__c
+            WHERE Emp_ID__c = :empId
+            LIMIT 1
+        ];
+
+        System.debug('--------------------------------');
+
+        System.debug('Employee ID : ' + emp.Emp_ID__c);
+        System.debug('Employee Name : ' + emp.Name);
+        System.debug('Email : ' + emp.Email__c);
+        System.debug('Birth Date : ' + emp.Birth_Date__c);
+        System.debug('Department : ' + emp.Department__c);
+    }
+
+
+    // View All Employees
+    public static void viewAllEmployees() {
+
+        List<Employee__c> empList = [
+            SELECT Emp_ID__c,
+                   Name,
+                   Email__c,
+                   Birth_Date__c,
+                   Department__c
+            FROM Employee__c
+        ];
+
+        for(Employee__c emp : empList) {
+
+            System.debug('--------------------------------');
+
+            System.debug('Employee ID : ' + emp.Emp_ID__c);
+            System.debug('Employee Name : ' + emp.Name);
+            System.debug('Email : ' + emp.Email__c);
+            System.debug('Birth Date : ' + emp.Birth_Date__c);
+            System.debug('Department : ' + emp.Department__c);
+        }
+    }
+}
+
+//Insert Employee
+//EmployeeManagementSystem.insertEmployee(
+//    101,
+//    'Nitish Patil',
+//    'nitish@gmail.com',
+//    Date.newInstance(2003,5,15),
+//    'IT'
+//);
+
+//Update Employee
+//EmployeeManagementSystem.updateEmployee(
+//    101,
+//    'HR',
+//    'nitishhr@gmail.com'
+//);
+
+//Delete Employee
+//EmployeeManagementSystem.deleteEmployee(101);
+
+//View Single Employee
+//EmployeeManagementSystem.viewEmployee(101);
+
+
+//5. View All Employees
+//EmployeeManagementSystem.viewAllEmployees();

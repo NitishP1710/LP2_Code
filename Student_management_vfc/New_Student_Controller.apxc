@@ -1,0 +1,46 @@
+public class New_Student_Controller {
+  public new_student__c student {get;set;}
+    public List<new_student__c> studentList {get;set;}
+
+    public New_Student_Controller(){
+        student = new new_student__c();
+        getStudents();
+    }
+
+    // READ
+    public void getStudents(){
+        studentList = [SELECT Id, Name, Roll_No__c, phone_number__c,Class__c FROM new_student__c];
+    }
+
+    // CREATE
+    public PageReference saveStudent(){
+        insert student;
+        student = new new_student__c();
+        getStudents();
+        return null;
+    }
+
+    // DELETE
+    public PageReference deleteStudent(){
+        String id = ApexPages.currentPage().getParameters().get('id');
+        new_student__c s = [SELECT Id FROM new_student__c WHERE Id =: id];
+        delete s;
+        getStudents();
+        return null;
+    }
+
+    // EDIT LOAD
+    public PageReference editStudent(){
+        String id = ApexPages.currentPage().getParameters().get('id');
+        student = [SELECT Id, Name, Roll_No__c, phone_number__c,Class__c FROM new_student__c WHERE Id =: id];
+        return null;
+    }
+
+    // UPDATE
+    public PageReference updateStudent(){
+        update student;
+        student = new new_student__c();
+        getStudents();
+        return null;
+    }
+}

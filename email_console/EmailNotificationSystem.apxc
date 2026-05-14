@@ -1,0 +1,91 @@
+public class EmailNotificationSystem {
+
+    public static void sendEmailWithAttachment(
+        String receiverEmail,
+        String subject,
+        String body,
+        String fileName,
+        String fileContent
+    ) {
+
+        // Create Email Message
+        Messaging.SingleEmailMessage mail =
+            new Messaging.SingleEmailMessage();
+
+        // Receiver Email
+        mail.setToAddresses(
+            new List<String>{receiverEmail}
+        );
+
+        // Subject
+        mail.setSubject(subject);
+
+        // Body
+        mail.setPlainTextBody(body);
+
+        // Attachment
+        if(fileName != null && fileContent != null) {
+
+            Messaging.EmailFileAttachment attachment =
+                new Messaging.EmailFileAttachment();
+
+            attachment.setFileName(fileName);
+
+            attachment.setBody(
+                Blob.valueOf(fileContent)
+            );
+
+            mail.setFileAttachments(
+                new Messaging.EmailFileAttachment[]
+                {attachment}
+            );
+        }
+
+        // Send Email
+        Messaging.sendEmail(
+            new Messaging.SingleEmailMessage[] {mail}
+        );
+
+        System.debug('Email Sent Successfully');
+    }
+}
+
+
+
+
+
+//Example Without Attachment
+//String receiverEmail = 'abc@gmail.com';
+
+//String subject = 'Bank Notification';
+
+//String body = 'Your account has been created successfully.';
+
+//EmailNotificationSystem.sendEmailWithAttachment(
+ //   receiverEmail,
+ //   subject,
+ //   body,
+ //   null,
+ //   null
+//);
+
+
+//Example With Attachment
+//String receiverEmail = 'abc@gmail.com';
+
+//String subject = 'Product Report';
+
+//String body = 'Please find attached report file.';
+
+//String fileName = 'report.txt';
+
+//String fileContent =
+//    'This is inventory report generated from Salesforce.';
+
+//EmailNotificationSystem.sendEmailWithAttachment(
+//    receiverEmail,
+//    subject,
+//    body,
+//    fileName,
+//    fileContent
+//);

@@ -1,0 +1,76 @@
+public class EmailController2 {
+
+    public String toEmail {get;set;}
+    public String subject {get;set;}
+    public String body {get;set;}
+
+    public Blob fileBody {get;set;}
+    public String fileName {get;set;}
+
+    // Upload File
+    public PageReference uploadFile() {
+
+        fileName = ApexPages.currentPage()
+                   .getParameters().get('file');
+
+        return null;
+    }
+
+    // Send Email
+    public void sendMail() {
+
+        // Email Validation
+        if(toEmail == null ||
+           !Pattern.matches(
+           '^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$',
+           toEmail)) {
+
+            ApexPages.addMessage(
+                new ApexPages.Message(
+                    ApexPages.Severity.ERROR,
+                    'Invalid Email Address'
+                )
+            );
+
+            return;
+        }
+
+        Messaging.SingleEmailMessage mail =
+            new Messaging.SingleEmailMessage();
+
+        mail.setToAddresses(
+            new String[] {toEmail}
+        );
+
+        mail.setSubject(subject);
+
+        mail.setPlainTextBody(body);
+
+        // File Attachment
+        if(fileBody != null) {
+
+            Messaging.EmailFileAttachment f =
+                new Messaging.EmailFileAttachment();
+
+            f.setFileName(fileName);
+
+            f.setBody(fileBody);
+
+            mail.setFileAttachments(
+                new Messaging.EmailFileAttachment[] {f}
+            );
+        }
+
+        // Send Email
+        Messaging.sendEmail(
+            new Messaging.SingleEmailMessage[] {mail}
+        );
+
+        ApexPages.addMessage(
+            new ApexPages.Message(
+                ApexPages.Severity.CONFIRM,
+                'Email Sent Successfully'
+            )
+        );
+    }
+}

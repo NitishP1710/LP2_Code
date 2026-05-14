@@ -1,0 +1,69 @@
+<apex:page controller="New_Student_Controller">
+
+<apex:form >
+
+<h2>Student Management</h2>
+
+<apex:pageBlock title="Add / Update Student">
+
+    <apex:pageBlockSection columns="2">
+
+        <apex:inputText value="{!student.Name}" label="Student Name"/>
+
+        <apex:inputText value="{!student.Roll_No__c}" label="Roll Number"/>
+
+        <apex:inputText value="{!student.phone_number__c}" label="Phone Number"/>
+        <apex:inputText value="{!student.class__c}" label="Class"/>
+
+    </apex:pageBlockSection>
+
+    <apex:commandButton value="Save"
+                        action="{!saveStudent}"
+                        rerender="studentTable"/>
+
+    <apex:commandButton value="Update"
+                        action="{!updateStudent}"
+                        rerender="studentTable"/>
+
+</apex:pageBlock>
+
+<br/>
+
+<apex:pageBlock title="Student List">
+
+<apex:pageBlockTable value="{!studentList}" var="s" id="studentTable">
+
+    <apex:column value="{!s.Name}" headerValue="Name"/>
+
+    <apex:column value="{!s.Roll_No__c}" headerValue="Roll Number"/>
+
+    <apex:column value="{!s.phone_number__c}" headerValue="phone number"/>
+
+    <apex:column headerValue="Edit">
+
+        <apex:commandLink value="Edit"
+                          action="{!editStudent}">
+            <apex:param name="id" value="{!s.Id}" />
+        </apex:commandLink>
+
+    </apex:column>
+
+    <apex:column headerValue="Delete">
+
+        <apex:commandLink value="Delete"
+                          action="{!deleteStudent}"
+                          rerender="studentTable">
+
+            <apex:param name="id" value="{!s.Id}" />
+
+        </apex:commandLink>
+
+    </apex:column>
+
+</apex:pageBlockTable>
+
+</apex:pageBlock>
+
+</apex:form>
+
+</apex:page>

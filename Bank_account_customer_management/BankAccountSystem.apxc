@@ -1,0 +1,76 @@
+public class BankAccountSystem {
+
+    // CREATE
+    public static void createAccount(String name, String accNo,
+                                     Decimal balance, String branch,
+                                     String email) {
+
+        Bank_Account__c acc = new Bank_Account__c();
+
+        acc.Name = name;
+        acc.Account_Number__c = accNo;
+        acc.Balance__c = balance;
+        acc.Branch__c = branch;
+        acc.Email__c = email;
+
+        insert acc;
+
+        System.debug('Account Created Successfully');
+    }
+
+
+    // READ ALL
+    public static void viewAccounts() {
+
+        List<Bank_Account__c> accounts =
+            [SELECT Id, Name, Account_Number__c,
+                    Balance__c, Branch__c, Email__c
+             FROM Bank_Account__c];
+
+        for(Bank_Account__c acc : accounts) {
+
+            System.debug('--------------------------------');
+
+            System.debug('ID : ' + acc.Id);
+            System.debug('Name : ' + acc.Name);
+            System.debug('Account Number : ' + acc.Account_Number__c);
+            System.debug('Balance : ' + acc.Balance__c);
+            System.debug('Branch : ' + acc.Branch__c);
+            System.debug('Email : ' + acc.Email__c);
+        }
+    }
+
+
+    // UPDATE
+    public static void updateAccount(Id accId,
+                                     String newBranch,
+                                     Decimal newBalance) {
+
+        Bank_Account__c acc =
+            [SELECT Id, Branch__c, Balance__c
+             FROM Bank_Account__c
+             WHERE Id = :accId
+             LIMIT 1];
+
+        acc.Branch__c = newBranch;
+        acc.Balance__c = newBalance;
+
+        update acc;
+
+        System.debug('Account Updated Successfully');
+    }
+
+
+    // DELETE
+    public static void deleteAccount(Id accId) {
+
+        Bank_Account__c acc =
+            [SELECT Id FROM Bank_Account__c
+             WHERE Id = :accId
+             LIMIT 1];
+
+        delete acc;
+
+        System.debug('Account Deleted Successfully');
+    }
+}
