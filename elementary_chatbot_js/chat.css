@@ -1,0 +1,17 @@
+/* Minimal hotel chatbot CSS */
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7fb;display:flex;align-items:center;justify-content:center;height:100vh}
+.chat-app{width:100%;max-width:420px;background:#fff;border:1px solid #e3e6ea;border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
+.chat-header{padding:12px;border-bottom:1px solid #eef2f6}
+.chat-header h2{margin:0;font-size:18px;color:#0b3a66}
+.chat-window{padding:12px;height:420px;overflow-y:auto;background:transparent}
+.message{margin-bottom:10px;display:flex}
+.message.bot{justify-content:flex-start}
+.message.user{justify-content:flex-end}
+.bubble{max-width:80%;padding:10px;border-radius:10px;white-space:pre-wrap}
+.message.bot .bubble{background:#f1f5f9;color:#0b2130;border:1px solid #e6edf5}
+.message.user .bubble{background:#0b3a66;color:white}
+.composer{display:flex;padding:10px;border-top:1px solid #eef2f6}
+.msg-input{flex:1;padding:8px;border:1px solid #d7dfe8;border-radius:6px}
+.send-btn{margin-left:8px;padding:8px 12px;border-radius:6px;border:none;background:#0b3a66;color:#fff}
+@media (max-width:480px){.chat-app{height:100vh;border-radius:0}.chat-window{height:calc(100vh - 140px)}}
