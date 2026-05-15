@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Chatbot</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+
+<div class="chat-app">
+    <header class="chat-header">
+        <h2>Hotel Paradise</h2>
+    </header>
+
+    <main id="chat" class="chat-window" aria-live="polite"></main>
+
+    <form id="composer" class="composer" onsubmit="event.preventDefault(); send();">
+        <input type="text" id="msg" class="msg-input" placeholder="Type a message">
+        <button type="submit" class="send-btn">Send</button>
+    </form>
+</div>
+
+<script>
+
+const intents = {
+    greeting: {
+        keywords: ["hello", "hi", "hey"],
+        response: "Welcome to Hotel Paradise. How can I help you?"
+    },
+
+    room_availability: {
+        keywords: ["room available", "availability", "need a room"],
+        response: "Yes, rooms are available today."
+    },
+
+    room_types: {
+        keywords: ["room types", "room price", "room cost"],
+        response:
+            "Room Types:\n" +
+            "Single Room ₹2000/night\n" +
+            "Double Room ₹3500/night\n" +
+            "Deluxe Room ₹5000/night"
+    },
+
+    menu: {
+        keywords: ["menu", "food menu"],
+        response:
+            "Menu Categories:\n" +
+            "Starters\nMain Course\nDesserts\nBeverages"
+    },
+
+    facilities: {
+        keywords: ["facilities", "services"],
+        response:
+            "Facilities include Wi-Fi, Swimming Pool, Gym, Parking."
+    }
+};
+
+function detectIntent(message) {
+
+    message = message.toLowerCase();
+
+    for (let intent in intents) {
+
+        let data = intents[intent];
+
+        for (let keyword of data.keywords) {
+
+            if (message.includes(keyword)) {
+                return data.response;
+            }
+        }
+    }
+
+    return "Sorry, I didn't understand.";
+}
+
+function send() {
+    const input = document.getElementById("msg");
+    const text = input.value.trim();
+    if (!text) return;
+
+    appendMessage('user', text);
+
+    const reply = detectIntent(text);
+
+    // small delay to mimic thinking
+    setTimeout(() => appendMessage('bot', reply), 450);
+
+    input.value = '';
+}
+
+function appendMessage(who, text) {
+    const chat = document.getElementById('chat');
+    const msg = document.createElement('div');
+    msg.className = 'message ' + who;
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerText = text;
+
+    msg.appendChild(bubble);
+    chat.appendChild(msg);
+
+    // auto-scroll to bottom
+    chat.scrollTop = chat.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>
